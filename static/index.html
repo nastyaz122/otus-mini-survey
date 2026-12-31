@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мини-анкета</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236044d9'/%3E%3Cpath d='M8 10l6 6-6 6m9 0h8' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <main>
+        <header>
+            <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+                <rect width="48" height="48" rx="14" fill="#6044d9"/>
+                <path d="m13 16 8 8-8 8m11 0h11" fill="none" stroke="white"
+                      stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div id="progress" hidden>
+                <span id="count"></span>
+                <div id="segments" aria-hidden="true"></div>
+            </div>
+        </header>
+        <h1>Мини-анкета</h1>
+        <p id="status" role="status">Загружаем вопросы…</p>
+        <button id="retry" hidden>Попробовать снова</button>
+        <form hidden>
+            <fieldset aria-label="Вопросы"></fieldset>
+            <p id="error" role="alert"></p>
+            <button type="submit">
+                <span>Отправить ответы</span>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 10h14m-6-6 6 6-6 6"/>
+                </svg>
+            </button>
+        </form>
+    </main>
+</body>
+</html>

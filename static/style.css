@@ -1,0 +1,100 @@
+* { box-sizing: border-box; }
+[hidden] { display: none; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: clamp(14px, 4vw, 48px) 12px;
+    display: grid;
+    place-items: center;
+    background: #f3f2fa;
+    color: #201e36;
+    font: 16px/1.45 system-ui, sans-serif;
+}
+
+main {
+    width: min(100%, 620px);
+    min-width: 0;
+    padding: clamp(20px, 5vw, 40px);
+    background: white;
+    border: 1px solid #e6e3f2;
+    border-radius: 24px;
+    box-shadow: 0 14px 48px #3024620d;
+}
+
+header, #segments, button {
+    display: flex;
+    align-items: center;
+}
+
+header { justify-content: space-between; }
+#progress { font-size: 14px; color: #605c76; }
+#segments { gap: 5px; margin-top: 7px; }
+#segments span {
+    flex: 1;
+    height: 5px;
+    border-radius: 4px;
+    background: #e8e5f4;
+}
+#segments .filled { background: #6044d9; }
+
+h1 {
+    margin: 16px 0 4px;
+    font-size: clamp(28px, 6vw, 36px);
+    letter-spacing: -0.035em;
+}
+p { margin: 0; color: #625f76; }
+fieldset {
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    margin: 26px 0;
+    display: grid;
+    gap: 20px;
+    counter-reset: question;
+}
+label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+label::before {
+    counter-increment: question;
+    content: counter(question);
+    background: #efebff;
+    color: #5638bf;
+    font-size: 14px;
+    text-align: center;
+    line-height: 24px;
+    border-radius: 7px;
+    flex: 0 0 24px;
+}
+input, button {
+    width: 100%;
+    font: inherit;
+    border-radius: 11px;
+}
+input {
+    color: inherit;
+    padding: 11px 14px;
+    border: 1px solid #d6d3e2;
+    background: #fcfbff;
+}
+input::placeholder { color: #77738b; }
+:focus-visible { outline: 3px solid #9a84ff; outline-offset: 2px; }
+button {
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    padding: 14px;
+    background: #6044d9;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+button:hover { background: #5034c5; }
+button:disabled { opacity: .7; cursor: wait; }
+#retry { margin-top: 20px; }
+#error:not(:empty) { color: #af2544; margin-bottom: 14px; }
